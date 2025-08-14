@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<meta name="theme-color" content="#0b1324">
+<title>The Jonah Effect: Environmental Prophet</title>
+<meta name="description" content="Biblical-historical, reflective web app. Made by Justin — Depths to Heights.">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Georgia', serif;
+  background: linear-gradient(135deg, #0b1324 0%, #1a2b3d 50%, #2d4a5c 100%);
+  color: #e8e4d9;
+  min-height: 100vh;
+  padding: 20px;
+  line-height: 1.6;
+}
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  animation: fadeIn 1s ease-in;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+h1 {
+  text-align: center;
+  font-size: 2.3rem;
+  margin-bottom: 10px;
+  color: #7fb069;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+.subtitle {
+  text-align: center;
+  font-style: italic;
+  margin-bottom: 25px;
+  opacity: 0.9;
+  font-size: 1rem;
+  color: #a8c09a;
+}
+.prophet-status {
+  background: rgba(0,0,0,0.3);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 25px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+}
+.status-item {
+  text-align: center;
+}
+.status-label {
+  font-size: 0.85rem;
+  opacity: 0.8;
+  margin-bottom: 5px;
+}
+.status-bar {
+  width: 100%;
+  height: 20px;
+  background: rgba(0,0,0,0.4);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.courage-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #f4a261 0%, #e76f51 100%);
+  transition: width 0.8s ease;
+  border-radius: 10px;
+}
+.credibility-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #2a9d8f 0%, #264653 100%);
+  transition: width 0.8s ease;
+  border-radius: 10px;
+}
+.impact-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #7fb069 0%, #588157 100%);
+  transition: width 0.8s ease;
+  border-radius: 10px;
+}
+.mission-card {
+  background: rgba(255,255,255,0.08);
+  border-radius: 15px;
+  padding: 30px;
+  margin-bottom: 25px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(127,176,105,0.3);
+}
+.mission-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+.mission-title {
+  font-size: 1.6rem;
+  color: #7fb069;
+  flex: 1;
+}
+.urgency-indicator {
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+.critical {
+  background: rgba(231,111,81,0.2);
+  color: #e76f51;
+  border: 1px solid rgba(231,111,81,0.4);
+}
+.high {
+  background: rgba(244,162,97,0.2);
+  color: #f4a261;
+  border: 1px solid rgba(244,162,97,0.4);
+}
+.moderate {
+  background: rgba(127,176,105,0.2);
+  color: #7fb069;
+  border: 1px solid rgba(127,176,105,0.4);
+}
+.situation-description {
+  margin-bottom: 20px;
+  padding: 20px;
+  background: rgba(0,0,0,0.2);
+  border-radius: 10px;
+  border-left: 3px solid #7fb069;
+}
+.resistance-factors {
+  margin-bottom: 20px;
+  padding: 15px;
+  background: rgba(231,111,81,0.1);
+  border-radius: 10px;
+}
+.resistance-title {
+  font-weight: bold;
+  color: #e76f51;
+  margin-bottom: 10px;
+}
+.resistance-item {
+  margin: 8px 0;
+  padding-left: 20px;
+  position: relative;
+}
+.resistance-item:before {
+  content: "⚠";
+  position: absolute;
+  left: 0;
+  color: #f4a261;
+}
+.prophet-dilemma {
+  margin-bottom: 25px;
+  padding: 20px;
+  background: rgba(127,176,105,0.1);
+  border-radius: 10px;
+  text-align: center;
+  font-style: italic;
+}
+.choices-section {
+  margin-top: 25px;
+}
+.choice-title {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #7fb069;
+  margin-bottom: 15px;
+}
+.choice-btn {
+  width: 100%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(127,176,105,0.3);
+  color: #e8e4d9;
+  padding: 18px;
+  margin: 12px 0;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: left;
+}
+.choice-btn:hover {
+  background: rgba(127,176,105,0.15);
+  transform: translateX(5px);
+  border-color: #7fb069;
+}
+.choice-approach {
+  font-weight: bold;
+  color: #a8c09a;
+  margin-bottom: 8px;
+}
+.choice-description {
+  font-size: 0.95rem;
+  opacity: 0.9;
+  margin-bottom: 8px;
+}
+.choice-consequence {
+  font-size: 0.85rem;
+  color: #f4a261;
+  font-style: italic;
+}
+.outcome-panel {
+  background: rgba(0,0,0,0.3);
+  border-radius: 12px;
+  padding: 25px;
+  margin: 25px 0;
+  display: none;
+  animation: slideIn 0.5s ease;
+}
+@keyframes slideIn {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.outcome-title {
+  color: #7fb069;
+  font-size: 1.3rem;
+  margin-bottom: 15px;
+}
+.outcome-text {
+  margin-bottom: 20px;
+  line-height: 1.7;
+}
+.outcome-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 20px;
+}
+.stat-change {
+  background: rgba(255,255,255,0.05);
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+}
+.stat-change-label {
+  font-size: 0.85rem;
+  opacity: 0.8;
+  margin-bottom: 5px;
+}
+.stat-change-value {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+.positive { color: #7fb069; }
+.negative { color: #e76f51; }
+.neutral { color: #f4a261; }
+.continue-btn {
+  background: linear-gradient(135deg, #7fb069 0%, #588157 100%);
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 25px;
+  cursor: pointer;
+  margin-top: 20px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+.continue-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(127,176,105,0.3);
+}
+.scripture-reflection {
+  background: rgba(0,0,0,0.2);
+  border-radius: 10px;
+  padding: 20px;
+  margin: 25px 0;
+  text-align: center;
+  font-style: italic;
+}
+.scripture-text {
+  margin-bottom: 10px;
+  color: #a8c09a;
+}
+.scripture-ref {
+  font-size: 0.9rem;
+  color: #7fb069;
+  font-weight: bold;
+}
+.global-impact {
+  background: rgba(127,176,105,0.1);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 25px 0;
+}
+.impact-title {
+  color: #7fb069;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+.impact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+.impact-item {
+  background: rgba(0,0,0,0.2);
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+}
+.impact-number {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #7fb069;
+}
+.impact-label {
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+.about-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: rgba(127,176,105,0.2);
+  border: 1px solid rgba(127,176,105,0.4);
+  color: #e8e4d9;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  z-index: 100;
+}
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.9);
+  z-index: 1000;
+  animation: fadeIn 0.3s ease;
+}
+.modal-content {
+  background: #1a2b3d;
+  border-radius: 12px;
+  padding: 30px;
+  max-width: 500px;
+  margin: 50px auto;
+  border: 1px solid rgba(127,176,105,0.3);
+  max-height: 80vh;
+  overflow-y: auto;
+}
+.close-modal {
+  float: right;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #7fb069;
+}
+.close-modal:hover {
+  color: #a8c09a;
+}
+</style>
+</head>
+<body>
+
+<button class="about-btn" onclick="openModal()">About + Help</button>
+
+<div class="container">
+  <h1>The Jonah Effect: Environmental Prophet</h1>
+  <p class="subtitle">"The word of the Lord came to Jonah: 'Go to the great city and preach against it'" - Jonah 1:1-2</p>
+
+  <div class="prophet-status">
+    <div class="status-item">
+      <div class="status-label">Prophetic Courage</div>
+      <div class="status-bar">
+        <div class="courage-fill" id="courageFill" style="width: 40%"></div>
+      </div>
+    </div>
+    <div class="status-item">
+      <div class="status-label">Public Credibility</div>
+      <div class="status-bar">
+        <div class="credibility-fill" id="credibilityFill" style="width: 50%"></div>
+      </div>
+    </div>
+    <div class="status-item">
+      <div class="status-label">Environmental Impact</div>
+      <div class="status-bar">
+        <div class="impact-fill" id="impactFill" style="width: 30%"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mission-card" id="missionCard">
+    <div class="mission-header">
+      <h2 class="mission-title" id="missionTitle">Loading Mission...</h2>
+      <span class="urgency-indicator critical" id="urgencyIndicator">CRITICAL</span>
+    </div>
+
+    <div class="situation-description" id="situationDescription">
+      Loading situation details...
+    </div>
+
+    <div class="resistance-factors">
+      <div class="resistance-title">Sources of Resistance:</div>
+      <div id="resistanceList"></div>
+    </div>
+
+    <div class="prophet-dilemma" id="prophetDilemma">
+      "Like Jonah, you face the choice: deliver the difficult truth or flee from your calling..."
+    </div>
+
+    <div class="choices-section">
+      <div class="choice-title">How will you deliver this message?</div>
+      <div id="choicesContainer"></div>
+    </div>
+  </div>
+
+  <div class="outcome-panel" id="outcomePanel">
+    <div class="outcome-title">Mission Outcome</div>
+    <div class="outcome-text" id="outcomeText"></div>
+    <div class="outcome-stats">
+      <div class="stat-change">
+        <div class="stat-change-label">Courage</div>
+        <div class="stat-change-value" id="courageChange">+0</div>
+      </div>
+      <div class="stat-change">
+        <div class="stat-change-label">Credibility</div>
+        <div class="stat-change-value" id="credibilityChange">+0</div>
+      </div>
+      <div class="stat-change">
+        <div class="stat-change-label">Impact</div>
+        <div class="stat-change-value" id="impactChange">+0</div>
+      </div>
+    </div>
+    <button class="continue-btn" onclick="nextMission()">Next Mission</button>
+  </div>
+
+  <div class="scripture-reflection">
+    <div class="scripture-text">
+      "But Jonah ran away from the Lord... Yet the Lord provided a great fish to swallow Jonah, and Jonah was in the belly of the fish three days and three nights."
+    </div>
+    <div class="scripture-ref">Jonah 1:3, 1:17</div>
+  </div>
+
+  <div class="global-impact">
+    <div class="impact-title">Your Environmental Legacy</div>
+    <div class="impact-grid">
+      <div class="impact-item">
+        <div class="impact-number" id="nationsWarned">3</div>
+        <div class="impact-label">Nations Warned</div>
+      </div>
+      <div class="impact-item">
+        <div class="impact-number" id="policiesChanged">1</div>
+        <div class="impact-label">Policies Changed</div>
+      </div>
+      <div class="impact-item">
+        <div class="impact-number" id="livesAffected">250K</div>
+        <div class="impact-label">Lives Affected</div>
+      </div>
+      <div class="impact-item">
+        <div class="impact-number" id="truthsDelivered">5</div>
+        <div class="impact-label">Truths Delivered</div>
+      </div>
+    </div>
+  </div>
+
+  <div role="note" style="margin:16px 0;font-size:.95rem;opacity:.95">
+    This app is free! If it inspired you, support my mission at
+    <a href="https://www.paypal.com/donate/?hosted_button_id=8GRE7B8C3TP2U" target="_blank" rel="noopener">this link</a>. Thanks! — Made by Justin — Depths to Heights
+  </div>
+</div>
+
+<div id="aboutModal" class="modal">
+  <div class="modal-content">
+    <span class="close-modal" onclick="closeModal()">&times;</span>
+    <h2>About The Jonah Effect</h2>
+    <p style="margin: 15px 0;">
+      Step into the role of a modern environmental prophet, like Jonah called to deliver difficult truths to resistant audiences. Navigate political pressure, personal doubts, and the challenge of speaking truth to power about ecological responsibility.
+    </p>
+    <h3 style="margin-top: 20px; color: #7fb069;">Your Prophetic Calling</h3>
+    <ul style="margin: 15px 0; padding-left: 20px;">
+      <li>Deliver unpopular environmental truths</li>
+      <li>Face political and economic resistance</li>
+      <li>Choose between confrontation and diplomacy</li>
+      <li>Balance courage with credibility</li>
+      <li>Accept that some will reject your message</li>
+    </ul>
+    <h3 style="margin-top: 20px; color: #7fb069;">Contact & Support</h3>
+    <p style="margin: 15px 0;">
+      <strong>Made by Justin — Depths to Heights</strong><br>
+      Email: depthstoheights@gmail.com<br>
+      Website: <a href="https://depthstoheights.org" target="_blank" style="color: #7fb069;">depthstoheights.org</a><br>
+      Support: <a href="https://www.paypal.com/donate/?hosted_button_id=8GRE7B8C3TP2U" target="_blank" style="color: #7fb069;">Donate</a>
+    </p>
+    <p style="background: rgba(231,111,81,0.1); padding: 15px; border-radius: 8px; margin: 15px 0;">
+      <strong>Disclaimer:</strong> Spiritual encouragement and education — not medical advice.<br>
+      In the U.S., call/text <strong>988</strong> (Suicide & Crisis Lifeline).
+    </p>
+  </div>
+</div>
+
+<script>
+const missions = [
+  {
+    title: "The Coastal Nation's Rising Seas",
+    urgency: "critical",
+    situation: "A wealthy coastal nation continues massive fossil fuel extraction while their own shores flood. You must warn their parliament that their policies will displace 2 million citizens within a decade. The oil lobby has already labeled you an 'eco-terrorist.'",
+    resistance: [
+      "Oil industry contributes 40% of GDP",
+      "Politicians receive fossil fuel donations",
+      "Public believes technology will save them",
+      "Media frames you as anti-progress"
+    ],
+    dilemma: "Will you speak truth to power, knowing they may destroy your reputation, or water down your message for palatability?",
+    choices: [
+      {
+        approach: "The Unvarnished Prophet",
+        description: "Present the brutal scientific facts with vivid imagery of their flooded future. No sugar-coating.",
+        consequence: "High impact but severe backlash",
+        courage: 15,
+        credibility: -10,
+        impact: 20
+      },
+      {
+        approach: "The Diplomatic Warning",
+        description: "Frame the crisis in economic terms they understand. Show cost-benefit analysis of action vs inaction.",
+        consequence: "Moderate reception, some listen",
+        courage: 8,
+        credibility: 5,
+        impact: 10
+      },
+      {
+        approach: "The Coalition Builder",
+        description: "Unite with local victims already affected. Let their stories speak alongside your data.",
+        consequence: "Powerful but time-consuming",
+        courage: 12,
+        credibility: 8,
+        impact: 15
+      },
+      {
+        approach: "The Jonah Flight",
+        description: "Overwhelmed by opposition, you consider withdrawing your warning and leaving the country.",
+        consequence: "Personal safety, moral burden",
+        courage: -15,
+        credibility: -5,
+        impact: -10
+      }
+    ]
+  },
+  {
+    title: "The Industrial Giant's Air Crisis",
+    urgency: "critical",
+    situation: "The world's largest manufacturing nation faces deadly smog that kills 1.2 million annually. Government censors environmental data while promoting industrial growth. You've been invited to speak at their economic forum.",
+    resistance: [
+      "Government controls all media",
+      "Economic growth is national priority",
+      "Environmental activists are imprisoned",
+      "Your translator may alter your words"
+    ],
+    dilemma: "Speaking truth could mean imprisonment, but silence means complicity in mass suffering.",
+    choices: [
+      {
+        approach: "The Data Smuggler",
+        description: "Secretly distribute real air quality data to citizens through encrypted channels.",
+        consequence: "Dangerous but empowering",
+        courage: 18,
+        credibility: -8,
+        impact: 16
+      },
+      {
+        approach: "The Economic Argument",
+        description: "Show how pollution costs more in healthcare than environmental protection would cost.",
+        consequence: "Safe but limited reach",
+        courage: 6,
+        credibility: 10,
+        impact: 8
+      },
+      {
+        approach: "The International Pressure",
+        description: "Coordinate with global media to expose the crisis, forcing international response.",
+        consequence: "Effective but burns bridges",
+        courage: 14,
+        credibility: 6,
+        impact: 18
+      },
+      {
+        approach: "The Complicit Silence",
+        description: "Give a sanitized talk about 'sustainable development' without mentioning the crisis.",
+        consequence: "Safe but morally compromising",
+        courage: -20,
+        credibility: 2,
+        impact: -15
+      }
+    ]
+  },
+  {
+    title: "The Island Paradise's Coral Genocide",
+    urgency: "high",
+    situation: "A tourism-dependent island nation's coral reefs are dying from warming waters and pollution. The tourism board wants to suppress your report showing 90% reef death by 2030, as it would destroy their economy.",
+    resistance: [
+      "Tourism is 80% of national income",
+      "Alternative livelihoods don't exist",
+      "Government owns major resorts",
+      "Locals fear economic collapse"
+    ],
+    dilemma: "Revealing the truth protects the environment but may impoverish an entire nation dependent on tourism.",
+    choices: [
+      {
+        approach: "The Transparent Scientist",
+        description: "Publish the full report globally, letting tourists make informed choices.",
+        consequence: "Honest but economically devastating",
+        courage: 16,
+        credibility: 12,
+        impact: 14
+      },
+      {
+        approach: "The Transition Advocate",
+        description: "Propose eco-tourism and reef restoration as alternative economic models.",
+        consequence: "Constructive but challenging",
+        courage: 10,
+        credibility: 15,
+        impact: 12
+      },
+      {
+        approach: "The Gradual Revealer",
+        description: "Release findings slowly while helping develop economic alternatives.",
+        consequence: "Balanced but slow",
+        courage: 7,
+        credibility: 8,
+        impact: 9
+      },
+      {
+        approach: "The Paid Silence",
+        description: "Accept the tourism board's offer to modify your findings for a research grant.",
+        consequence: "Personally beneficial, environmentally harmful",
+        courage: -18,
+        credibility: -20,
+        impact: -20
+      }
+    ]
+  },
+  {
+    title: "The Agricultural Superpower's Soil Crisis",
+    urgency: "high",
+    situation: "The world's breadbasket faces catastrophic soil depletion. Your research shows 30 years until agricultural collapse, but agribusiness giants fund campaigns to discredit you as a 'fearmonger.'",
+    resistance: [
+      "Agribusiness controls rural media",
+      "Farmers fear change will bankrupt them",
+      "Politicians need rural votes",
+      "Your university receives agribusiness funding"
+    ],
+    dilemma: "Your warning could trigger food security panic or be dismissed as alarmist propaganda.",
+    choices: [
+      {
+        approach: "The Grassroots Educator",
+        description: "Travel to farming communities, teaching regenerative agriculture directly to farmers.",
+        consequence: "Slow but lasting change",
+        courage: 11,
+        credibility: 14,
+        impact: 13
+      },
+      {
+        approach: "The Media Blitz",
+        description: "Launch a coordinated campaign exposing soil depletion with shocking visuals.",
+        consequence: "Wide reach but polarizing",
+        courage: 15,
+        credibility: -5,
+        impact: 16
+      },
+      {
+        approach: "The Policy Insider",
+        description: "Work quietly with sympathetic officials to change agricultural subsidies.",
+        consequence: "Effective but compromising",
+        courage: 8,
+        credibility: 6,
+        impact: 11
+      },
+      {
+        approach: "The Resignation",
+        description: "Frustrated by attacks, you consider leaving environmental science entirely.",
+        consequence: "Personal peace, environmental loss",
+        courage: -16,
+        credibility: -10,
+        impact: -18
+      }
+    ]
+  },
+  {
+    title: "The Arctic Nation's Methane Bomb",
+    urgency: "critical",
+    situation: "Permafrost melt in an Arctic nation is releasing massive methane deposits. The government celebrates new mining opportunities while you've discovered this could trigger runaway warming. Military officials have threatened you.",
+    resistance: [
+      "Government sees economic opportunity",
+      "Military controls information flow",
+      "Citizens unaware of global impact",
+      "You're under surveillance"
+    ],
+    dilemma: "Your warning could prevent climate catastrophe but might result in your 'disappearance.'",
+    choices: [
+      {
+        approach: "The Whistleblower",
+        description: "Leak classified methane data to international climate organizations.",
+        consequence: "Global impact, personal danger",
+        courage: 20,
+        credibility: 10,
+        impact: 22
+      },
+      {
+        approach: "The Scientific Publisher",
+        description: "Rush to publish findings in peer-reviewed journals before you're silenced.",
+        consequence: "Credible but potentially too slow",
+        courage: 12,
+        credibility: 18,
+        impact: 14
+      },
+      {
+        approach: "The Underground Network",
+        description: "Build a secret network of scientists to monitor and report methane levels.",
+        consequence: "Sustainable but risky",
+        courage: 16,
+        credibility: 8,
+        impact: 15
+      },
+      {
+        approach: "The Self-Preservation",
+        description: "Flee the country with your family, abandoning your research.",
+        consequence: "Safe but mission abandoned",
+        courage: -14,
+        credibility: -12,
+        impact: -16
+      }
+    ]
+  },
+  {
+    title: "The Desert Kingdom's Water Wars",
+    urgency: "high",
+    situation: "A desert nation pumps ancient aquifers dry for luxury developments and agriculture exports. Your study shows complete water depletion in 15 years, but the royal family considers this treasonous speech.",
+    resistance: [
+      "Monarchy controls all decisions",
+      "Water waste is status symbol",
+      "Religious leaders oppose change",
+      "Criticism equals treason"
+    ],
+    dilemma: "Speaking truth about water could save millions but may cost your freedom or life.",
+    choices: [
+      {
+        approach: "The Religious Framework",
+        description: "Frame water conservation through religious texts about stewardship and waste.",
+        consequence: "Culturally sensitive approach",
+        courage: 13,
+        credibility: 16,
+        impact: 14
+      },
+      {
+        approach: "The Royal Advisor",
+        description: "Privately counsel sympathetic princes about the coming water catastrophe.",
+        consequence: "Insider influence, limited scope",
+        courage: 9,
+        credibility: 11,
+        impact: 10
+      },
+      {
+        approach: "The International Spotlight",
+        description: "Present findings at UN, forcing global attention on the crisis.",
+        consequence: "Effective but bridge-burning",
+        courage: 17,
+        credibility: 9,
+        impact: 19
+      },
+      {
+        approach: "The Comfortable Exile",
+        description: "Accept a lucrative position abroad, leaving the crisis behind.",
+        consequence: "Personal gain, moral failure",
+        courage: -19,
+        credibility: -8,
+        impact: -14
+      }
+    ]
+  },
+  {
+    title: "The Rainforest Nation's Last Stand",
+    urgency: "critical",
+    situation: "A nation containing 10% of Earth's biodiversity approves clearing the last pristine rainforest for beef exports. Indigenous peoples beg you to amplify their voices, but death threats arrive daily.",
+    resistance: [
+      "Cattle ranchers hire assassins",
+      "Government complicit in deforestation",
+      "International demand drives destruction",
+      "Media portrays you as anti-development"
+    ],
+    dilemma: "Your voice could save Earth's lungs, but environmental defenders are being murdered.",
+    choices: [
+      {
+        approach: "The Indigenous Alliance",
+        description: "Stand with indigenous leaders, amplifying their traditional knowledge and rights.",
+        consequence: "Powerful but dangerous",
+        courage: 19,
+        credibility: 17,
+        impact: 20
+      },
+      {
+        approach: "The Consumer Campaign",
+        description: "Target international consumers to boycott products from deforested areas.",
+        consequence: "Safe but indirect",
+        courage: 10,
+        credibility: 12,
+        impact: 13
+      },
+      {
+        approach: "The Carbon Credit Solution",
+        description: "Propose international payments to preserve forests as carbon sinks.",
+        consequence: "Pragmatic but controversial",
+        courage: 8,
+        credibility: 14,
+        impact: 11
+      },
+      {
+        approach: "The Silent Retreat",
+        description: "Withdraw from advocacy after receiving credible death threats.",
+        consequence: "Alive but forest dies",
+        courage: -17,
+        credibility: -6,
+        impact: -19
+      }
+    ]
+  },
+  {
+    title: "The Nuclear Nation's Waste Secret",
+    urgency: "critical",
+    situation: "A nation promoting 'clean' nuclear energy is secretly dumping waste in poor communities. Your investigation revealed cancer clusters, but the nuclear industry threatens to destroy your career and family.",
+    resistance: [
+      "Nuclear lobby funds your institution",
+      "Government claims national security",
+      "Public fears energy shortage",
+      "Whistleblowers have 'disappeared'"
+    ],
+    dilemma: "Exposing nuclear waste crimes could end nuclear cover-ups but also your life as you know it.",
+    choices: [
+      {
+        approach: "The Documentation Warrior",
+        description: "Methodically document every cancer case and waste site, building an undeniable case.",
+        consequence: "Thorough but time-consuming",
+        courage: 16,
+        credibility: 20,
+        impact: 17
+      },
+      {
+        approach: "The Media Leak",
+        description: "Provide evidence to investigative journalists who can protect sources.",
+        consequence: "Wide exposure, personal risk",
+        courage: 14,
+        credibility: 11,
+        impact: 18
+      },
+      {
+        approach: "The Legal Route",
+        description: "File lawsuits on behalf of victims, using courts to force transparency.",
+        consequence: "Legitimate but lengthy",
+        courage: 11,
+        credibility: 15,
+        impact: 12
+      },
+      {
+        approach: "The Buyout",
+        description: "Accept the nuclear industry's generous 'research grant' to cease investigation.",
+        consequence: "Wealthy but complicit",
+        courage: -20,
+        credibility: -18,
+        impact: -21
+      }
+    ]
+  }
+];
+
+let currentMission = 0;
+let stats = {
+  courage: 40,
+  credibility: 50,
+  impact: 30,
+  nationsWarned: 3,
+  policiesChanged: 1,
+  livesAffected: 250,
+  truthsDelivered: 5
+};
+
+function loadMission() {
+  const mission = missions[currentMission];
+  
+  document.getElementById('missionTitle').textContent = mission.title;
+  document.getElementById('situationDescription').textContent = mission.situation;
+  document.getElementById('prophetDilemma').textContent = mission.dilemma;
+  
+  // Set urgency indicator
+  const indicator = document.getElementById('urgencyIndicator');
+  indicator.textContent = mission.urgency.toUpperCase();
+  indicator.className = 'urgency-indicator ' + mission.urgency;
+  
+  // Load resistance factors
+  const resistanceList = document.getElementById('resistanceList');
+  resistanceList.innerHTML = mission.resistance.map(r => 
+    `<div class="resistance-item">${r}</div>`
+  ).join('');
+  
+  // Load choices
+  const choicesContainer = document.getElementById('choicesContainer');
+  choicesContainer.innerHTML = mission.choices.map((choice, index) => `
+    <button class="choice-btn" onclick="makeChoice(${index})">
+      <div class="choice-approach">${choice.approach}</div>
+      <div class="choice-description">${choice.description}</div>
+      <div class="choice-consequence">${choice.consequence}</div>
+    </button>
+  `).join('');
+  
+  // Hide outcome panel
+  document.getElementById('outcomePanel').style.display = 'none';
+}
+
+function makeChoice(choiceIndex) {
+  const mission = missions[currentMission];
+  const choice = mission.choices[choiceIndex];
+  
+  // Update stats
+  stats.courage = Math.max(0, Math.min(100, stats.courage + choice.courage));
+  stats.credibility = Math.max(0, Math.min(100, stats.credibility + choice.credibility));
+  stats.impact = Math.max(0, Math.min(100, stats.impact + choice.impact));
+  
+  // Update progress bars
+  document.getElementById('courageFill').style.width = stats.courage + '%';
+  document.getElementById('credibilityFill').style.width = stats.credibility + '%';
+  document.getElementById('impactFill').style.width = stats.impact + '%';
+  
+  // Generate outcome text
+  let outcomeText = '';
+  if (choice.impact > 15) {
+    outcomeText = "Your bold prophetic stance shakes the foundations of power. Like Jonah's message to Nineveh, your warning cannot be ignored. Some repent and change course.";
+    stats.policiesChanged++;
+    stats.truthsDelivered++;
+  } else if (choice.impact > 5) {
+    outcomeText = "Your message reaches some hearts and minds. Seeds of change are planted, though the full harvest remains uncertain. You've sparked important conversations.";
+    stats.truthsDelivered++;
+  } else if (choice.impact < 0) {
+    outcomeText = "Like Jonah fleeing to Tarshish, you've chosen self-preservation over prophetic duty. The storm will find you eventually. The earth groans, waiting for someone brave enough to speak.";
+  } else {
+    outcomeText = "Your cautious approach yields limited results. The message is heard but not heeded. Perhaps a different approach is needed.";
+  }
+  
+  // Show outcome
+  document.getElementById('outcomeText').textContent = outcomeText;
+  
+  // Show stat changes
+  const courageChange = document.getElementById('courageChange');
+  courageChange.textContent = (choice.courage >= 0 ? '+' : '') + choice.courage;
+  courageChange.className = 'stat-change-value ' + (choice.courage >= 0 ? 'positive' : 'negative');
+  
+  const credibilityChange = document.getElementById('credibilityChange');
+  credibilityChange.textContent = (choice.credibility >= 0 ? '+' : '') + choice.credibility;
+  credibilityChange.className = 'stat-change-value ' + (choice.credibility >= 0 ? 'positive' : 'negative');
+  
+  const impactChange = document.getElementById('impactChange');
+  impactChange.textContent = (choice.impact >= 0 ? '+' : '') + choice.impact;
+  impactChange.className = 'stat-change-value ' + (choice.impact >= 0 ? 'positive' : 'negative');
+  
+  // Update global stats
+  stats.nationsWarned++;
+  stats.livesAffected += Math.floor(Math.random() * 100) + 50;
+  updateGlobalStats();
+  
+  // Show outcome panel
+  document.getElementById('outcomePanel').style.display = 'block';
+  
+  // Scroll to outcome
+  document.getElementById('outcomePanel').scrollIntoView({ behavior: 'smooth' });
+}
+
+function nextMission() {
+  currentMission = (currentMission + 1) % missions.length;
+  loadMission();
+  document.getElementById('missionCard').scrollIntoView({ behavior: 'smooth' });
+}
+
+function updateGlobalStats() {
+  document.getElementById('nationsWarned').textContent = stats.nationsWarned;
+  document.getElementById('policiesChanged').textContent = stats.policiesChanged;
+  document.getElementById('livesAffected').textContent = 
+    stats.livesAffected >= 1000 ? (stats.livesAffected / 1000).toFixed(1) + 'M' : stats.livesAffected + 'K';
+  document.getElementById('truthsDelivered').textContent = stats.truthsDelivered;
+}
+
+function openModal() {
+  document.getElementById('aboutModal').style.display = 'block';
+}
+
+function closeModal() {
+  document.getElementById('aboutModal').style.display = 'none';
+}
+
+// Initialize
+loadMission();
+</script>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./service-worker.js');
+  }
+</script>
+</body>
+</html>
